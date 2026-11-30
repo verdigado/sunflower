@@ -460,8 +460,14 @@ body main #content .wp-block-cover:not(.is-style-sunflower-hero):has(.wp-block-c
 }
 
 // -- Hamburger concave corners on hero (scroll with content) --
+// Rounded shapes only. Sharp mode already drops the other concave decorations
+// (.concave-30px and the inner container pseudo elements in _variables.scss),
+// these two were missed. Guarding with :not() rather than .formstyle-rounded
+// on purpose: sunflower_body_classes() only prints a formstyle class when the
+// setting is set, so a site that never chose one has neither class and must
+// keep the rounded default.
 
-body.hamburger-menu .entry-content > .wp-block-cover.is-style-sunflower-hero:first-child {
+body.hamburger-menu:not(.formstyle-sharp) .entry-content > .wp-block-cover.is-style-sunflower-hero:first-child {
 
     &::before,
     &::after {
@@ -493,7 +499,7 @@ body.hamburger-menu .entry-content > .wp-block-cover.is-style-sunflower-hero:fir
 
 }
 
-body.hamburger-menu.colorscheme-green .entry-content > .wp-block-cover.is-style-sunflower-hero:first-child {
+body.hamburger-menu.colorscheme-green:not(.formstyle-sharp) .entry-content > .wp-block-cover.is-style-sunflower-hero:first-child {
 
     &::before,
     &::after {
