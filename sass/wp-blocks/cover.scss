@@ -635,6 +635,18 @@ body.formstyle-sharp {
             pointer-events: none;
         }
 
+        // The gradient stands in for the overlay WordPress would paint black
+        // by default, which the rule further down hides. So it has to behave
+        // like that overlay instead of adding to it: gone once the editor
+        // picks an overlay colour, because then WordPress renders its own and
+        // both would darken, and gone at an opacity of zero, which is the
+        // editor saying it wants no darkening at all.
+        &:has(> .wp-block-cover__background.has-background-dim-0)::before,
+        &:has(> .wp-block-cover__background[class*="-background-color"])::before,
+        &:has(> .wp-block-cover__background[style*="background-color"])::before {
+            background: none !important;
+        }
+
         .wp-block-cover__image-background {
             margin: 0 calc(-1 * var(--grid-margin));
             width: calc(100% + var(--double-grid-margin));
@@ -701,10 +713,15 @@ body.formstyle-sharp {
         }
     }
 
-    #content .entry-content .wp-block-cover .has-background-dim:not([class*="-background-color"]),
-    #content .entry-content .wp-block-cover-image .has-background-dim:not([class*="-background-color"]),
-    #content .entry-content .wp-block-cover-image.has-background-dim:not([class*="-background-color"]),
-    #content .entry-content .wp-block-cover.has-background-dim:not([class*="-background-color"]) {
+    // These four selectors mirror the WordPress rule that paints the overlay
+    // black when no colour was chosen; the hero gradient above replaces it.
+    // The added :not() keeps a custom colour working: WordPress writes those
+    // as an inline style rather than a class, so without it the colour picker
+    // silently did nothing here.
+    #content .entry-content .wp-block-cover .has-background-dim:not([class*="-background-color"]):not([style*="background-color"]),
+    #content .entry-content .wp-block-cover-image .has-background-dim:not([class*="-background-color"]):not([style*="background-color"]),
+    #content .entry-content .wp-block-cover-image.has-background-dim:not([class*="-background-color"]):not([style*="background-color"]),
+    #content .entry-content .wp-block-cover.has-background-dim:not([class*="-background-color"]):not([style*="background-color"]) {
         display: none;
     }
 
