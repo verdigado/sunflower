@@ -36,6 +36,13 @@
     height: 100%;
 }
 
+// Height of the hero image band on mobile, where a full viewport height crop
+// would reduce a landscape photo to a narrow vertical slice. Used as both the
+// minimum and the maximum so the band is the same for every aspect ratio and
+// the image is actually cropped to it. The "Bild nicht zuschneiden" toggle
+// lifts both bounds again; see the .sunflower-hero-no-crop rules below.
+$hero-mobile-image-height: 350px;
+
 $concave-svg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38.156677'%3E%3Cpath d='M0,0v10c15.948975,0,28.985107,12.447388,29.938171,28.156677h.061829V0H0Z'/%3E%3C/svg%3E";
 
 @mixin concave-pseudo(
@@ -198,7 +205,8 @@ body main #content .wp-block-cover:not(.is-style-sunflower-hero):has(.wp-block-c
             height: auto;
             position: relative !important;
             border-radius: var(--border-radius-large) 0;
-            min-height: 350px;
+            min-height: $hero-mobile-image-height;
+            max-height: $hero-mobile-image-height;
             grid-row: 1;
             grid-column: 1;
         }
@@ -456,6 +464,8 @@ body main #content .wp-block-cover:not(.is-style-sunflower-hero):has(.wp-block-c
         width: 100%;
         height: auto;
         min-height: 0;
+        // Lifts the mobile image band, so the image keeps its aspect ratio.
+        max-height: none;
     }
 }
 
@@ -632,10 +642,15 @@ body.formstyle-sharp {
             position: relative;
             z-index: 0;
 
+            // Same image band as the rounded layout above, so "Bild nicht
+            // zuschneiden" means the same thing in both form styles. Not
+            // object-fit: contain - that forced the uncropped state on every
+            // hero and left the editor toggle without any effect here, while
+            // a landscape photo shrank until the centred text covered it.
             @include media-breakpoint-down(md) {
                 height: auto !important;
-                min-height: 0 !important;
-                object-fit: contain !important;
+                min-height: $hero-mobile-image-height !important;
+                max-height: $hero-mobile-image-height !important;
             }
         }
 
