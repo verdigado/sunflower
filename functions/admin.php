@@ -258,6 +258,29 @@ add_filter( 'manage_posts_columns', 'sunflower_add_modified_by_column' );
 add_filter( 'manage_pages_columns', 'sunflower_add_modified_by_column' );
 
 /**
+ * Make the last modified column sortable.
+ *
+ * The column header links with orderby=post_modified, which WP_Query
+ * resolves directly against the posts table column, so the sort needs
+ * no pre_get_posts rewrite.
+ *
+ * @param array<string, string|list<mixed>> $columns Sortable list table columns.
+ * @return array<string, string|list<mixed>> Sortable list table columns including last modified.
+ */
+function sunflower_make_modified_by_sortable( $columns ) {
+	$columns['last_modified_by'] = 'post_modified';
+
+	return $columns;
+}
+
+// Same screens as the column above: pages get their own filter, everything
+// else - posts and non-hierarchical custom post types such as sunflower_event
+// - shares the posts one.
+add_filter( 'manage_edit-page_sortable_columns', 'sunflower_make_modified_by_sortable' );
+add_filter( 'manage_edit-post_sortable_columns', 'sunflower_make_modified_by_sortable' );
+add_filter( 'manage_edit-sunflower_event_sortable_columns', 'sunflower_make_modified_by_sortable' );
+
+/**
  * Show the last editor and modification timestamp in the custom list table column.
  *
  * @param string $column  Current column name.
