@@ -1398,6 +1398,9 @@ document.addEventListener( 'DOMContentLoaded', function () {
 
 		const schwarzwaldClasses = [ 'has-schwarzwald-background-color' ];
 
+		// Grashalm belongs with the dark backgrounds above and is only kept
+		// apart to stay close to the stylesheet, which lists it next to klee
+		// and gray in _typography.scss.
 		const grashalmClasses = [ 'has-grashalm-background-color' ];
 
 		function findContextWithClasses( classNames ) {
@@ -1434,7 +1437,15 @@ document.addEventListener( 'DOMContentLoaded', function () {
 			return '#8abd24';
 		}
 		if ( findContextWithClasses( grashalmClasses ) ) {
-			return '#002216';
+			// White, because that is what the heading shows everywhere else on
+			// this background. _typography.scss sets
+			// .wp-block-group.has-background:is(…, .has-grashalm-background-color) h2
+			// to white !important, and this function exists to reproduce the
+			// colour a heading would have had if its mark had not been
+			// flattened. Returning schwarzwald here turned the headline black
+			// the moment a mark wrapped onto a second line, which is what
+			// happens on narrow screens.
+			return '#ffffff';
 		}
 
 		// Cover-Block: Hintergrund von inner-container oder wp-block-cover__background
