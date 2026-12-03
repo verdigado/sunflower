@@ -24,7 +24,6 @@ Das passiert automatisch: Wir haben die Header angepasst. Solange du das Logo de
   ![Screenshot vom Sunflower-Menü](images/menu-activate-css-class.png){ width="" }
   <figcaption>CSS-Klasse hinterlegen können aktivieren</figcaption>
 </figure>
-- Wenn du den Standard-Header benutzt, wird das erste Element im Hauptmenü auch Mobil im Header angezeigt.
 
 ## Wie kann ich Zeichen vor Menü Items setzen?
 - Um beispielsweise ein Herz vor einem Menü-Punkt zu setzen, gebe in die CSS-Klasse folgendes ein *fa-solid fa-heart*. Das sind Klassen von Fontawesome.
