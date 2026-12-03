@@ -266,11 +266,39 @@ input[type="radio"]::after {
 }
 
 
+// A checkbox is a rounded square with a tick, so it reads differently from a
+// radio button. --border-radius-small drops to 0 in the sharp form style.
+input[type="checkbox"] {
+    border-radius: var(--border-radius-small);
+}
+
+// The tick is the right and bottom border of a narrow box, turned by 45deg.
+input[type="checkbox"]::after {
+    top: 6px;
+    left: 14px;
+    width: 14px;
+    height: 24px;
+    border-radius: 0;
+    border-style: solid;
+    border-color: transparent;
+    border-width: 0 5px 5px 0;
+    transform: rotate(45deg);
+    transition: border-color 0.2s ease;
+}
+
 input[type="checkbox"]:checked::after {
 
     @include themed-colorscheme-nested() {
-        background-color: t(input-fokus-border);
+        border-color: t(input-fokus-border);
     }
+}
+
+// Contact Form 7 lines its options up next to each other. Stack them, one
+// option per line, like any other form field. The form class is there so the
+// rule beats the plugin's own, whichever stylesheet loads last.
+.wpcf7-form .wpcf7-list-item {
+    display: block;
+    margin: 0 0 0.5rem;
 }
 
 input[type="radio"]:checked::after {
