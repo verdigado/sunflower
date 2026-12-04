@@ -53,3 +53,40 @@ msgstr "Nächste Termine (Sunflower)"
 msgctxt "block description"
 msgid "Show Next Events in Sunflower Design"
 msgstr "Zeige die nächsten Termine im Sunflower-Design"
+
+#: build/next-events/index.js:1
+msgid "Links"
+msgstr "Links"
+
+#: build/next-events/index.js:1
+msgid "Show link to all events"
+msgstr "Link zu allen Terminen anzeigen"
+
+#: build/next-events/index.js:1
+msgid "Links to the events page without a filter."
+msgstr "Verlinkt die Terminseite ohne Filter."
+
+
+#: build/next-events/index.js:1
+msgid "Links to the events page, filtered by the tags chosen above."
+msgstr "Verlinkt die Terminseite, gefiltert nach den oben gewählten Schlagwörtern."
+
+#: build/next-events/index.js:1
+msgid "Choose at least one tag under Filter for this link to appear."
+msgstr "Wähle unter Filter mindestens ein Schlagwort, damit dieser Link erscheint."
+
+#: build/next-events/index.js:1
+msgid "Show link to the events of the chosen tags"
+msgstr "Link zu den Terminen der gewählten Schlagwörter anzeigen"
+
+#: build/next-events/index.js:1
+msgid "Button text"
+msgstr "Button-Text"
+
+#: build/next-events/index.js:1
+msgid "For example \"All events of the district association\". Empty shows \"All events\"."
+msgstr "Zum Beispiel „Alle Termine des Kreisverbands“. Leer zeigt „Alle Termine“."
+
+#: build/next-events/index.js:1
+msgid "All events"
+msgstr "Alle Termine"

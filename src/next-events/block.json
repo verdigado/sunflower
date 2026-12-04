@@ -26,6 +26,18 @@
 		"eventTitleFilter": {
 			"type": "string",
 			"default": ""
+		},
+		"showAllEventsLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"showSelectionLink": {
+			"type": "boolean",
+			"default": false
+		},
+		"selectionLinkText": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"supports": {

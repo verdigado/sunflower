@@ -100,6 +100,20 @@ Im Bild ist die Listenansicht ausgewählt. rechts daneben siehst du den Button f
 - **Titel**: Überschrift des Bereichs.
 - **Tags**: Filterung der Termine nach Schlagworten.
 - **Anzahl**: Wie viele Termine maximal angezeigt werden.
+- **Links**: Unter dem Block können zwei Buttons stehen:
+    - **Alle Termine** führt zur Terminseite ohne Filter. Der Button ist voreingestellt und lässt sich abschalten.
+    - Ein zweiter Button führt zur Terminseite, gefiltert nach den im Block gewählten Tags. Den Text legst Du selbst fest, z.B. "Alle Termine des Kreisverbands". Ohne eigenen Text heißt er "Alle Termine". Der Button erscheint nur, wenn mindestens ein Tag gewählt ist. Der Filter nach Titel wird dabei nicht übernommen, den gibt es auf der Terminseite nicht.
+
+#### Gefilterte Terminseite verlinken
+
+Die Terminseite lässt sich auch von Hand gefiltert verlinken, z.B. in einem Menü oder Button. Hänge dazu die Tags mit `#` an, mehrere durch Komma getrennt:
+
+```
+/termine/#kreisverband
+/termine/#kreisverband,ortsverband-nord
+```
+
+Angezeigt werden dann alle Termine, die einen der Tags tragen. Anzugeben ist jeweils die *Titelform* des Schlagworts, zu finden unter `Termine -> Schlagwörter` in der gleichnamigen Spalte.
 
 ### Accordion / Aufklappelement (Sunflower)
 Das Accordion wird verwendet, um große Textmengen kompakt darzustellen. Nutzer können auf die Überschrift klicken, um den Inhalt auszuklappen.

@@ -19,6 +19,7 @@ import {
 	PanelBody,
 	RangeControl,
 	TextControl,
+	ToggleControl,
 } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
 import { useState, useEffect } from '@wordpress/element';
@@ -50,7 +51,16 @@ export default function Edit( { attributes, setAttributes } ) {
 		className: 'row',
 	} );
 
-	const { title, tag, count, eventTitleFilter } = attributes;
+	const {
+		title,
+		tag,
+		count,
+		eventTitleFilter,
+		showAllEventsLink,
+		showSelectionLink,
+		selectionLinkText,
+	} = attributes;
+	const hasTags = Array.isArray( tag ) && tag.length > 0;
 
 	const [ tagFormSuggestions, setTagFormSuggestions ] =
 		useState( EMPTY_ARRAY );
@@ -99,7 +109,15 @@ export default function Edit( { attributes, setAttributes } ) {
 			<Disabled>
 				<ServerSideRender
 					block={ 'sunflower/next-events' }
-					attributes={ { title, tag, count, eventTitleFilter } }
+					attributes={ {
+						title,
+						tag,
+						count,
+						eventTitleFilter,
+						showAllEventsLink,
+						showSelectionLink,
+						selectionLinkText,
+					} }
 				/>
 			</Disabled>
 			<InspectorControls>
@@ -162,6 +180,69 @@ export default function Edit( { attributes, setAttributes } ) {
 						onChange={ onChangeTag }
 						suggestions={ tagFormSuggestions }
 					/>
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Links', 'sunflower-next-events' ) }
+					initialOpen={ false }
+				>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Show link to all events',
+							'sunflower-next-events'
+						) }
+						help={ __(
+							'Links to the events page without a filter.',
+							'sunflower-next-events'
+						) }
+						checked={ showAllEventsLink }
+						onChange={ ( value ) =>
+							setAttributes( { showAllEventsLink: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Show link to the events of the chosen tags',
+							'sunflower-next-events'
+						) }
+						help={
+							hasTags
+								? __(
+										'Links to the events page, filtered by the tags chosen above.',
+										'sunflower-next-events'
+									)
+								: __(
+										'Choose at least one tag under Filter for this link to appear.',
+										'sunflower-next-events'
+									)
+						}
+						checked={ showSelectionLink }
+						onChange={ ( value ) =>
+							setAttributes( { showSelectionLink: value } )
+						}
+					/>
+					{ showSelectionLink && (
+						<TextControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Button text',
+								'sunflower-next-events'
+							) }
+							help={ __(
+								'For example "All events of the district association". Empty shows "All events".',
+								'sunflower-next-events'
+							) }
+							placeholder={ __(
+								'All events',
+								'sunflower-next-events'
+							) }
+							value={ selectionLinkText }
+							onChange={ ( value ) =>
+								setAttributes( { selectionLinkText: value } )
+							}
+						/>
+					) }
 				</PanelBody>
 			</InspectorControls>
 		</div>
