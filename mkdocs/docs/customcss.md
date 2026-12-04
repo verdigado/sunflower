@@ -8,7 +8,7 @@ Es sind alle Klassennamen von Bootstrap 5 möglich.
 
 dadurch werden die meisten Kästen gleich hoch
 ```
-archive-loop article {
+.archive-loop article {
     min-height: 525px;
 }
 ```
@@ -31,24 +31,6 @@ archive-loop article {
 }
 ```
 
-## Hintergrundfarbe für Logo im Menü anpassen
-
-Die folgende Einstellung setzt die Hintergrundfarbe für das eigene Logo im Sticky-Menü (angezeigtes Menü beim Scrollen):
-
-```
-.wp-custom-logo .navbar-main.stuck .navbar-brand {
-	background-color: #005437;
-}
-```
-
-## Suche in der oberen Menüleiste ausblenden
-
-```
-#topmenu-container .search, #topmenu-container .show-search {
-    display: none !important;
-}
-```
-
 ## Hintergrundbild im Block "Nächste Termine" ändern
 
 - Lade ein neues Bild in die Mediathek hoch
@@ -61,19 +43,6 @@ Die folgende Einstellung setzt die Hintergrundfarbe für das eigene Logo im Stic
 }
 ```
 
-## Sehr lange Menüs scrollbar machen
-
-```
-.navbar-main.stuck {
-    position: relative;
-}
-```
-
-!!! Danger "Menü bleibt nicht mehr oben angeheftet!"
-    Mit der o.a. Änderung bleibt das Menü nicht mehr angeheftet und scrollt mit.
-	Gerne würden wir beides unter einen Hut bekommen. Wer hier eine Lösung findet, kann sich gerne
-	auf [GitHub](https://github.com/verdigado/sunflower) melden.
-
 ## Eigene Klassennamen
 
 | CSS Klasse | Funktion |
@@ -81,5 +50,4 @@ Die folgende Einstellung setzt die Hintergrundfarbe für das eigene Logo im Stic
 |`.has-shadow`  | erzeugt Schatten |
 |`.no-link`     | Keine Linkfarbe |
 |`.same-height` | damit in Spalten alle Bilder gleich hoch sind |
-|`.max-800`     | erwingt Maximalbreite |
-|`.no-gap`      | löscht den Abstand zwischen 2 Spalten |
+|`.max-800`     | erzwingt Maximalbreite |

@@ -7,6 +7,7 @@
 
 ## Beiträge und Seiten
 - Dachzeile. Diese kann man im Seiteninspektor unter *Metadaten* eintragen
+- Spalte *Zuletzt geändert* in den Listen der Beiträge, Seiten und Termine im Backend. Sie zeigt, wer den Eintrag zuletzt bearbeitet hat und wann. Mit einem Klick auf die Spaltenüberschrift lässt sich die Liste danach sortieren.
 
 ## Custom post types
 - Termine

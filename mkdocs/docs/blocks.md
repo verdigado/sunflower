@@ -17,6 +17,18 @@ Es gibt zwei Varianten:
 3. Der Seitentitel wird automatisch ausgeblendet, das Cover nimmt die volle Viewport-Höhe ein.
 4. Auf dem Desktop erscheint der Text unten links auf dem Bild mit farbigem Hintergrund. Auf Smartphones wird der Text unterhalb des Bildes angezeigt.
 
+**Bild nicht zuschneiden**
+
+Unter **Stile** findest Du beim Sunflower-Hero den Schalter **Bild nicht zuschneiden**.
+
+* **aus** (Standard): Das Bild füllt die volle Bildschirmhöhe und wird an den Rändern zugeschnitten. Auf Smartphones wird es auf einen 350 Pixel hohen Streifen zugeschnitten.
+* **an**: Das Bild wird in voller Breite ohne Zuschnitt angezeigt, die Höhe ergibt sich aus seinem Seitenverhältnis. Das gilt auch auf Smartphones.
+
+**Besonderheiten im eckigen Design**
+
+* Das Hero-Bild reicht bis an den Rand des Browserfensters.
+* Ohne weitere Einstellung wird das Bild nach unten hin leicht abgedunkelt, damit der Text lesbar bleibt. Wählst Du im Block unter **Overlay** eine eigene Farbe, wird stattdessen diese verwendet. Setzt Du die Deckkraft des Overlays auf 0, entfällt die Abdunkelung ganz.
+
 **Variante 2: Gestyltes Layout**
 
 1. Füge einen Cover-Block als ersten Block auf der Seite ein (beliebiger Stil).
@@ -54,7 +66,7 @@ Im Bild ist die Rasteransicht ausgewählt. Links daneben siehst du den Button f�
   <figcaption>Einstellmöglichkeiten für die Neusten Beiträge (Sunflower)</figcaption>
 </figure>
 
-Die Einstellungen für den Block siehst du bei der Auswahl des Blocks an der rechten Seite. Wenn du ihn nicht siehst, dann wähle den Block aus und stele sicher, dass im oberen Rechten Abschnitt auch Block (nicht Seite) ausgewählt ist.
+Die Einstellungen für den Block siehst du bei der Auswahl des Blocks an der rechten Seite. Wenn du ihn nicht siehst, dann wähle den Block aus und stelle sicher, dass im oberen rechten Abschnitt auch Block (nicht Seite) ausgewählt ist.
 
 **Wichtige Optionen:**
 
