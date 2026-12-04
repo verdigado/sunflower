@@ -20,7 +20,7 @@ Das Sunflower-Theme bietet die Möglichkeit in den Einstellungen sicherzustellen
 
 ## Wie kann ich Soziale Plattformen wie Mastodon, Instagram und Facebook verlinken?
 Gehe dazu in die Sunflower-Einstellungen und trage die kompletten Webadressen Deiner Profile ein.
-Sie erscheinen dann automatisch in der Fußzeile und optional in der Kopfleiste. Siehe dazu [Icons in der Fußleiste](setup.md#teile-in-sozialen-medien)
+Sie erscheinen dann automatisch in der Fußzeile und optional in der Kopfleiste. Siehe dazu [Icons in der Fußzeile](setup.md#icons-in-der-fuzeile)
 
 ## Ich wünsche mir ein neues Feature, das es nicht gibt
 Neue Features kannst Du auf der

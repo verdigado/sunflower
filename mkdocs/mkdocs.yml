@@ -2,6 +2,7 @@ site_name: Sunflower
 nav:
     - Einleitung: index.md
     - Änderungsprotokoll: changelog.md
+    - Umstieg auf Sunflower 26: umstieg_sunflower26.md
     - Besonderheiten: specials.md
     - Einrichtung:
           - Einrichtung: setup.md
@@ -17,10 +18,12 @@ nav:
           - Anträge & Beschlüsse: proposals.md
           - Accordions: accordion.md
           - Typografie: typography.md
+          - Erweiterungen: extensions.md
           - Plugins: plugins.md
           - Spendenformular: donationform.md
     - Allgemeines:
           - Häufige Fragen: faq.md
+          - Barrierefreiheit: accessibility.md
           - Datenschutz: privacy.md
           - Für Entwickler*innen: development.md
 theme:

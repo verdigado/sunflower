@@ -93,11 +93,11 @@ aktiviert werden.
 
 ### Teile in Sozialen Medien
 
-In der Einzelansicht von Beiträgen kannst Du Icons zum Teilen via Mastodon, WhatsApp, Facebook und per E-Mail anzeigen. Ein Klick auf die Icons öffnet dann das jeweilige Soziale Netz und Du kannst den Beitrag dort teilen. Das ist unabhängig davon, ob Du auf den Plattformen selbst einen Account hast.
+In der Einzelansicht von Beiträgen kannst Du Icons zum Teilen via Mastodon, LinkedIn, WhatsApp, Facebook und per E-Mail anzeigen. Ein Klick auf die Icons öffnet dann das jeweilige Soziale Netz und Du kannst den Beitrag dort teilen. Das ist unabhängig davon, ob Du auf den Plattformen selbst einen Account hast.
 
 Im Falle von E-Mail wird Dein Email-Programm geöffnet.
 
-Du kannst auch einfach die URL des Beitrags kopieren und ihn im Netzwerk Deiner Wahl posten. Meist versucht das Netzwerk, das Beitragsbild er holen um den Post attraktiver zu machen. Hast Du kein Beitragsbild vergeben, kannst Du ein Standard-Bild für solche Fälle festlegen. Ansonsten wählt das *Sunflower* ein Bild für Dich aus.
+Du kannst auch einfach die URL des Beitrags kopieren und ihn im Netzwerk Deiner Wahl posten. Meist versucht das Netzwerk, das Beitragsbild zu holen, um den Post attraktiver zu machen. Hast Du kein Beitragsbild vergeben, kannst Du ein Standard-Bild für solche Fälle festlegen. Ansonsten wählt das *Sunflower* ein Bild für Dich aus.
 
 `Sunflower -> Profile in Sozialen Medien -> Teile in Sozialen Medien`
 
@@ -109,7 +109,7 @@ Du kannst auch einfach die URL des Beitrags kopieren und ihn im Netzwerk Deiner 
 
 ## Automatische Updates aktivieren
 
-Für jedes Theme muss in Worpdress die automatische Aktualisierung aktiviert werden. Auch das sunflower Theme kann auf diese Weise automatisch aktualisiert werden.
+Für jedes Theme muss in WordPress die automatische Aktualisierung aktiviert werden. Auch das sunflower Theme kann auf diese Weise automatisch aktualisiert werden.
 
 Gehe dazu in
 

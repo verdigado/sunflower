@@ -20,11 +20,11 @@
 
 <figure markdown="span">
   ![Screenshot vom Sunflower-Menü zum Thema Bildformate](images/sunflower26_Bildformat_umschalten.png){ width="" }
-  <figcaption>Die Nutzenden können können zwischen "Querformatig" und "flexibel" wählen</figcaption>
+  <figcaption>Die Nutzenden können zwischen "Querformatig" und "flexibel" wählen</figcaption>
 </figure>
 
 * Wenn man eine Instanz neu aufsetzt, ist querformat als Standard eingestellt. Wenn man eine bestehende Instanz zu Sunflower 26 umzieht, ist "flexibel" als Standard voreingestellt.
 
 ## Barrierefreiheit
 
-* Bilder mit Text / Sharepics werden sehr gerne genutzt, sind aber aus Barrierefreiheitsgründen nicht zu empfehlen. Sehbehinderte Menschen können den Inhalt der Bilder nicht erfassen. Die Nutzung z.B. von SharePics aus SocualMedia Beiträgen bietet sich an, ist aber aus der Perspektive der Barrierefreieheit nicht zu empfehlen.
+* Bilder mit Text / Sharepics werden sehr gerne genutzt, sind aber aus Barrierefreiheitsgründen nicht zu empfehlen. Sehbehinderte Menschen können den Inhalt der Bilder nicht erfassen. Die Nutzung z.B. von Sharepics aus Social-Media-Beiträgen bietet sich an, ist aber aus der Perspektive der Barrierefreiheit nicht zu empfehlen.

@@ -2,6 +2,8 @@
 
 Es gibt eine unübersehbare Menge an [WordPress Plugins](https://de.wordpress.org/plugins/) um die Funktionen zu erweitern. Hier möchten wir einige wenige vorstellen.
 
+Die beiden Plugins von verdigado für Personen und Kartenmeldungen findest Du unter [Erweiterungen](extensions.md).
+
 ## ActivityPub - Fediverse ohne Aufwand
 
 Mit dem Plugin [Activitypub](https://de.wordpress.org/plugins/activitypub/) wird Deine Webseite Teil des Fediverse. Über Mastodon kann man folgen, Beiträge favorisieren und teilen.

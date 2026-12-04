@@ -34,7 +34,7 @@ Beachte, dass die Fußzeile neben den Widgets auch die Menüs *Footer 1* und
 *Footer 2* sowie die Social-Media-Icons enthält. Die Widgets erscheinen jeweils
 **oberhalb** des Menüs in derselben Spalte. Die Menüs pflegst Du nicht über
 Widgets, sondern unter *Design → Menüs*; die Icons unter
-[Icons in der Fußzeile](setup.md#icons-in-der-fusszeile).
+[Icons in der Fußzeile](setup.md#icons-in-der-fuzeile).
 
 ## Das Kontakt-Widget
 
