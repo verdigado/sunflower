@@ -18,6 +18,7 @@ Die aktuellsten Neuerungen (Releases) der Version von Sunflower sind bei [github
 * [Barrierefrei nach WCAG 2.1 AA](accessibility.md)
 * eine Musterstartseite erstellt man mit nur einem Knopfdruck
 * eigene Terminverwaltung, Kalender können per ics importiert werden
+* [Erweiterungen](extensions.md) für Personen und Teams sowie für Kartenmeldungen
 * responsives Layout für verschiedene Bildschirmgrößen (Handys, Tablet, Desktops)
 
 ## Technik
