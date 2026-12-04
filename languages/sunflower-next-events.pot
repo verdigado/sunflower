@@ -89,3 +89,40 @@ msgstr ""
 msgctxt "block description"
 msgid "Show Next Events in Sunflower Design"
 msgstr ""
+
+#: build/next-events/index.js:1
+msgid "Links"
+msgstr ""
+
+#: build/next-events/index.js:1
+msgid "Show link to all events"
+msgstr ""
+
+#: build/next-events/index.js:1
+msgid "Links to the events page without a filter."
+msgstr ""
+
+
+#: build/next-events/index.js:1
+msgid "Links to the events page, filtered by the tags chosen above."
+msgstr ""
+
+#: build/next-events/index.js:1
+msgid "Choose at least one tag under Filter for this link to appear."
+msgstr ""
+
+#: build/next-events/index.js:1
+msgid "Show link to the events of the chosen tags"
+msgstr ""
+
+#: build/next-events/index.js:1
+msgid "Button text"
+msgstr ""
+
+#: build/next-events/index.js:1
+msgid "For example \"All events of the district association\". Empty shows \"All events\"."
+msgstr ""
+
+#: build/next-events/index.js:1
+msgid "All events"
+msgstr ""
