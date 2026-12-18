@@ -347,13 +347,15 @@ h1:has(+ h4) {
     }
 }
 
-.colorscheme-light .right-bar .dropdown-menu a {
-
-    &:hover {
-        color: map.get($custom-colors, "schwarzwald");
-        background-color: map.get($custom-colors, "sonne");
-    }
-
+// Submenu items look the same when hovered, focused or pressed, in every
+// colour scheme, in the desktop dropdown as in the hamburger menu. Without
+// this, pressing an item showed Bootstrap's blue
+// (--bs-dropdown-link-active-bg), and only the light scheme had a hover
+// colour. !important because the hamburger menu and the current menu item
+// set colours with longer selectors (_header.scss, _navigation.scss).
+.top-bar .right-bar .dropdown-menu .dropdown-item:is(:hover, :focus, :active) {
+    color: map.get($custom-colors, "schwarzwald") !important;
+    background-color: map.get($custom-colors, "sonne") !important;
 }
 
 body {
