@@ -832,12 +832,17 @@ function getContainerBackgroundForMark( mark, useContainerColor ) {
 }
 
 document.addEventListener( 'DOMContentLoaded', () => {
-	document
-		.querySelectorAll( 'h1 mark, h2 mark, h3 mark' )
-		.forEach( ( mark ) => {
-			const bg = getContainerBackgroundForMark( mark, false );
-			mark.style.setProperty( '--bg', bg );
-		} );
+	// Erst alle Farben lesen, dann setzen – sonst rechnet der Browser nach
+	// jedem gesetzten --bg die Stile der ganzen Seite neu.
+	const marks = Array.from(
+		document.querySelectorAll( 'h1 mark, h2 mark, h3 mark' )
+	);
+	const backgrounds = marks.map( ( mark ) =>
+		getContainerBackgroundForMark( mark, false )
+	);
+	marks.forEach( ( mark, index ) =>
+		mark.style.setProperty( '--bg', backgrounds[ index ] )
+	);
 } );
 
 /*
@@ -1354,6 +1359,35 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		} );
 } );
 
+/**
+ * Run a layout check as soon as the HTML is parsed, and again when the
+ * result may have changed.
+ *
+ * Waiting for the load event alone left headings and the menu in their
+ * unadjusted state until every image, iframe and font had arrived - seconds
+ * on a slow connection or a busy machine. Web fonts change where lines
+ * break, so the check runs again once they are in - but only if they were
+ * still loading, as fonts.ready is often settled already and would just run
+ * the check a second time straight away - and a last time on load.
+ * The callbacks start from the original state each time, so running them
+ * more than once is safe.
+ *
+ * @param {() => void} callback The check to run.
+ */
+function runEarlyAndAgain( callback ) {
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', callback );
+	} else {
+		callback();
+	}
+
+	if ( document.fonts && document.fonts.status === 'loading' ) {
+		document.fonts.ready.then( callback );
+	}
+
+	window.addEventListener( 'load', callback );
+}
+
 // Headline mit Hinterlegung bei Umbruch: Hinterlegung raus – nur, wenn der
 // schräge Balken dabei zerbricht, siehe isBrokenWrappedMark().
 
@@ -1545,76 +1579,92 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		return true;
 	}
 
+	/**
+	 * Restore every marked heading, then measure them all, then adjust them.
+	 *
+	 * Reading a style or a position right after changing the page makes the
+	 * browser recompute the styles of the whole page. Done heading by heading
+	 * that happened once per heading - seconds on a page with many marked
+	 * headings. In three passes it happens once. Measuring all headings before
+	 * changing any is safe: whether a heading wraps depends on its own width,
+	 * which does not change when another heading is flattened.
+	 */
 	function processHeadings() {
-		const headings = document.querySelectorAll( 'h1, h2, h3, h4, h5, h6' );
+		const firstCoverInner = document.querySelector(
+			'body .entry-content > .wp-block-cover:first-child .wp-block-cover__inner-container'
+		);
+		const headings = [];
 
-		headings.forEach( function ( heading ) {
-			const hasMarkNow = !! heading.querySelector( 'mark' );
+		// 1. Zurück auf das Original-Markup
+		document
+			.querySelectorAll( 'h1, h2, h3, h4, h5, h6' )
+			.forEach( function ( heading ) {
+				if ( ! heading.dataset.markOriginalHtml ) {
+					if ( ! heading.querySelector( 'mark' ) ) {
+						return;
+					}
+					heading.dataset.markOriginalHtml = heading.innerHTML;
+					heading.dataset.markOriginalStyle =
+						heading.getAttribute( 'style' ) || '';
+				}
 
-			if ( ! heading.dataset.markOriginalHtml && ! hasMarkNow ) {
-				return;
-			}
+				if ( heading.innerHTML !== heading.dataset.markOriginalHtml ) {
+					heading.innerHTML = heading.dataset.markOriginalHtml;
+				}
 
-			if ( ! heading.dataset.markOriginalHtml && hasMarkNow ) {
-				heading.dataset.markOriginalHtml = heading.innerHTML;
-				heading.dataset.markOriginalStyle =
-					heading.getAttribute( 'style' ) || '';
-			}
+				const originalStyle = heading.dataset.markOriginalStyle || '';
+				if ( originalStyle ) {
+					heading.setAttribute( 'style', originalStyle );
+				} else {
+					heading.removeAttribute( 'style' );
+				}
 
-			if ( ! heading.dataset.markOriginalHtml ) {
-				return;
-			}
+				// 2b. Sonderregel für erstes Cover → left:0 + margin-top:0
+				if ( firstCoverInner && firstCoverInner.contains( heading ) ) {
+					heading.style.left = '0';
+					heading.style.marginTop = '0';
+				}
 
-			if ( heading.innerHTML !== heading.dataset.markOriginalHtml ) {
-				heading.innerHTML = heading.dataset.markOriginalHtml;
-			}
-
-			const originalStyle = heading.dataset.markOriginalStyle || '';
-			if ( originalStyle ) {
-				heading.setAttribute( 'style', originalStyle );
-			} else {
-				heading.removeAttribute( 'style' );
-			}
-
-			// 2b. Sonderregel für erstes Cover → left:0 + margin-top:0
-			const firstCoverInner = document.querySelector(
-				'body .entry-content > .wp-block-cover:first-child .wp-block-cover__inner-container'
-			);
-			if ( firstCoverInner && firstCoverInner.contains( heading ) ) {
-				heading.style.left = '0';
-				heading.style.marginTop = '0';
-			}
-
-			const marks = heading.querySelectorAll( 'mark' );
-			if ( ! marks.length ) {
-				return;
-			}
-
-			let hasMultiline = false;
-
-			marks.forEach( function ( mark ) {
-				if ( ! hasMultiline && isBrokenWrappedMark( mark ) ) {
-					hasMultiline = true;
+				if ( heading.querySelector( 'mark' ) ) {
+					headings.push( heading );
 				}
 			} );
 
-			// --bg: bei Zeilenumbruch im Cover = Container-Farbe, sonst = Mark-Farbe
-			marks.forEach( function ( mark ) {
-				const bg = getContainerBackgroundForMark( mark, hasMultiline );
-				mark.style.setProperty( '--bg', bg );
+		// 2. Messen – nur lesen, nichts ändern
+		const plans = headings.map( function ( heading ) {
+			const marks = Array.from( heading.querySelectorAll( 'mark' ) );
+			const hasMultiline = marks.some( isBrokenWrappedMark );
+
+			return {
+				heading,
+				marks,
+				hasMultiline,
+				// --bg: bei Zeilenumbruch im Cover = Container-Farbe, sonst = Mark-Farbe
+				backgrounds: marks.map( ( mark ) =>
+					getContainerBackgroundForMark( mark, hasMultiline )
+				),
+				newColor: hasMultiline ? getHeadlineColor( heading ) : null,
+				// Foto-Hintergrund (normaler Cover-Block mit Bild, kein HeroCover)?
+				// → Text bleibt weiß, bekommt aber einen Schatten für Lesbarkeit.
+				needsShadow: hasMultiline && coverHasBackgroundImage( heading ),
+			};
+		} );
+
+		// 3. Anwenden
+		plans.forEach( function ( plan ) {
+			const { heading, marks, newColor, needsShadow } = plan;
+
+			marks.forEach( function ( mark, index ) {
+				mark.style.setProperty( '--bg', plan.backgrounds[ index ] );
 			} );
 
-			if ( ! hasMultiline ) {
+			if ( ! plan.hasMultiline ) {
 				return;
 			}
 
 			// Marks behalten, nur Farbe anpassen – angeschrägter Effekt bleibt
 			// background-color, padding und margin am mark entfernen (nur ::before bleibt)
-			const newColor = getHeadlineColor( heading );
-			// Foto-Hintergrund (normaler Cover-Block mit Bild, kein HeroCover)?
-			// → Text bleibt weiß, bekommt aber einen Schatten für Lesbarkeit.
-			const needsShadow = coverHasBackgroundImage( heading );
-			heading.querySelectorAll( 'mark' ).forEach( function ( m ) {
+			marks.forEach( function ( m ) {
 				m.style.setProperty(
 					'background-color',
 					'transparent',
@@ -1753,7 +1803,7 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		resizeTimeout = setTimeout( processAll, 150 );
 	}
 
-	window.addEventListener( 'load', processAll );
+	runEarlyAndAgain( processAll );
 	window.addEventListener( 'resize', debouncedProcess );
 } )();
 
@@ -1789,6 +1839,6 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		resizeTimeout = setTimeout( checkMenuWrap, 150 );
 	}
 
-	window.addEventListener( 'load', checkMenuWrap );
+	runEarlyAndAgain( checkMenuWrap );
 	window.addEventListener( 'resize', debouncedCheck );
 } )();
