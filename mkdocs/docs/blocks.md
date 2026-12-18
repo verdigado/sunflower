@@ -131,10 +131,14 @@ Ein integriertes Formular, das ohne zusätzliche Plugins direkt im Theme funktio
 **Konfigurationsmöglichkeiten:**
 
 - **Empfänger-E-Mail**: An welche Adresse die Nachrichten gesendet werden sollen.
-- **Pflichtfelder**: Du kannst festlegen, ob E-Mail und Telefonnummer zwingend erforderlich sind.
+- **Pflichtfelder**: Du kannst festlegen, ob E-Mail und Telefonnummer zwingend erforderlich sind. E-Mail ist standardmäßig ein Pflichtfeld.
 - **Telefonanzeige**: Optionale Anzeige des Telefonfeldes im Formular.
 - **Bestätigung an Absender**: Sendet eine kurze Bestätigung über den erfolgreichen Versand an die Person, die das Formular ausfüllt. (Es werden keine Benutzereingaben in dieser Mail übertragen).
 - **Zahlen-Captcha**: Einfache Rechenaufgabe als Spamschutz. Honeypot, Zeitfalle und Rate-Limit bleiben unabhängig davon aktiv.
+
+Die Einstellungen gelten auch auf dem Server: Ein ausgeblendetes Telefonfeld wird nicht verschickt, und Pflichtfelder werden auch dann geprüft, wenn jemand das Formular am Browser vorbei abschickt.
+
+**Mehrere Formulare auf einer Seite:** Du kannst den Block mehrfach auf einer Seite einsetzen, z.B. mit verschiedenen Empfängern. Jedes Formular verwendet dabei seine eigenen Einstellungen. Das gilt für Formulare direkt im Seiteninhalt. In synchronisierten Vorlagen oder Widgets greifen die Standardeinstellungen.
 
 **Hinweis zur Datenverarbeitung:** Unter dem Formular steht ein fester Hinweis mit Link auf die Datenschutzerklärung. Er lässt sich nicht pro Formular ändern; die Hintergründe dazu stehen unter [Datenschutz](privacy.md#kontaktformular).
 

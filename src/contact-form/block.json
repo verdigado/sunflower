@@ -19,7 +19,7 @@
 		},
 		"requireMail": {
 			"type": "boolean",
-			"default": false
+			"default": true
 		},
 		"displayPhone": {
 			"type": "boolean",
