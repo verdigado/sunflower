@@ -341,8 +341,13 @@ jQuery( '.show-leaflet-all' ).on( 'click', function showLeafletAll() {
 	);
 } );
 
-jQuery( '#sunflower-contact-form' ).on( 'submit', function ( e ) {
+// Several contact forms may share a page, so everything is looked up inside
+// the form that was sent.
+jQuery( '.sunflower-contact-form' ).on( 'submit', function ( e ) {
 	e.preventDefault();
+
+	const form = jQuery( this );
+	const field = ( name ) => form.find( '[name="' + name + '"]' ).val();
 
 	jQuery
 		.ajax( {
@@ -350,30 +355,29 @@ jQuery( '#sunflower-contact-form' ).on( 'submit', function ( e ) {
 			method: 'POST',
 			data: {
 				action: 'sunflower_contact_form',
-				_wpnonce: jQuery( '#_wpnonce' ).val(),
-				message: jQuery( '#message' ).val(),
-				name: jQuery( '#name' ).val(),
-				mail: jQuery( '#mail' ).val(),
-				phone: jQuery( '#phone' ).val(),
-				captcha: jQuery( '#captcha' ).val(),
-				captcha_token: jQuery( 'input[name="captcha_token"]' ).val(),
-				postId: jQuery( '#post-id' ).val(),
-				website: jQuery( 'input[name="website"]' ).val(),
-				form_ts: jQuery( 'input[name="form_ts"]' ).val(),
-				form_ts_sig: jQuery( 'input[name="form_ts_sig"]' ).val(),
+				_wpnonce: field( '_wpnonce' ),
+				form_key: field( 'form_key' ),
+				message: field( 'message' ),
+				name: field( 'name' ),
+				mail: field( 'mail' ),
+				phone: field( 'phone' ),
+				captcha: field( 'captcha' ),
+				captcha_token: field( 'captcha_token' ),
+				postId: field( 'postId' ),
+				website: field( 'website' ),
+				form_ts: field( 'form_ts' ),
+				form_ts_sig: field( 'form_ts_sig' ),
 			},
 		} )
 		.done( function ( response ) {
 			response = JSON.parse( response );
 
 			if ( response.code === 500 ) {
-				const errorbox = jQuery(
-					'#sunflower-contact-form #form-error'
-				);
+				const errorbox = form.find( '.form-error' );
 				errorbox.html( response.text );
 				errorbox.show();
 
-				const button = jQuery( '#submit' );
+				const button = form.find( '.submit' );
 				button.hide();
 
 				// show some progress
@@ -392,9 +396,7 @@ jQuery( '#sunflower-contact-form' ).on( 'submit', function ( e ) {
 				return;
 			}
 
-			jQuery( '#sunflower-contact-form' )
-				.addClass( 'is-feedback' )
-				.html( response.text );
+			form.addClass( 'is-feedback' ).html( response.text );
 		} );
 
 	return false;

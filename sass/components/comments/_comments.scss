@@ -14,7 +14,7 @@
     padding: var(--double-grid-margin) var(--half-grid-margin) var(--grid-margin) var(--half-grid-margin);
     background-color: map.get($custom-colors, "sand");
 
-    &:not(:has(#contact-form-title)) {
+    &:not(:has(.contact-form-title)) {
         padding: var(--grid-margin) var(--half-grid-margin);
     }
 
@@ -28,7 +28,7 @@
     }
 }
 
-.comment-respond #contact-form-title {
+.comment-respond .contact-form-title {
     position: absolute;
     top: 0;
     left: 32px;

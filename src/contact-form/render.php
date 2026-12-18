@@ -8,7 +8,7 @@
 $sunflower_title         = $attributes['title'] ?? __( 'Contact Form', 'sunflower-contact-form' );
 $sunflower_display_phone = $attributes['displayPhone'] ?? false;
 $sunflower_require_phone = $attributes['requirePhone'] ?? false;
-$sunflower_require_mail  = $attributes['requireMail'] ?? false;
+$sunflower_require_mail  = $attributes['requireMail'] ?? true;
 $sunflower_show_captcha  = $attributes['showCaptcha'] ?? true;
 
 /*
@@ -58,6 +58,11 @@ $sunflower_captcha_num2  = wp_rand( 1, 9 );
 $sunflower_captcha_sum   = $sunflower_captcha_num1 + $sunflower_captcha_num2;
 $sunflower_captcha_token = sunflower_contact_form_captcha_token( $sunflower_captcha_sum, $sunflower_form_ts );
 
+// Several forms may share a page, so every id is unique per form, and the
+// form key tells the handler which block's settings apply.
+$sunflower_uid      = wp_unique_id( 'sunflower-contact-form-' );
+$sunflower_form_key = sunflower_contact_form_key( $attributes );
+
 $sunflower_captcha_expr = sprintf( '%1$d + %2$d', $sunflower_captcha_num1, $sunflower_captcha_num2 );
 // translators: %s is the arithmetic expression (e.g., "3 + 5").
 $sunflower_placeholder_captcha = sprintf( __( 'How much is %s?', 'sunflower-contact-form' ), $sunflower_captcha_expr ) . '*';
@@ -65,29 +70,30 @@ $sunflower_placeholder_captcha = sprintf( __( 'How much is %s?', 'sunflower-cont
 
 <div class="wp-block-sunflower-contact-form">
 	<?php if ( ! empty( $sunflower_title ) ) : ?>
-		<h2 id="contact-form-title" class="text-center h1">
+		<h2 class="contact-form-title text-center h1">
 			<?php echo esc_html( $sunflower_title ); ?>
 		</h2>
 	<?php endif; ?>
 
-	<form id="sunflower-contact-form" method="post" class="row">
-		<?php wp_nonce_field( 'sunflower_contact_form' ); ?>
+	<form id="<?php echo esc_attr( $sunflower_uid ); ?>" method="post" class="row sunflower-contact-form">
+		<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'sunflower_contact_form' ) ); ?>" />
+		<input type="hidden" name="form_key" value="<?php echo esc_attr( $sunflower_form_key ); ?>" />
 		<?php // Captcha state is not a client field - the handler reads showCaptcha from the block. ?>
 		<input type="hidden" name="form_ts" value="<?php echo esc_attr( $sunflower_form_ts ); ?>" />
 		<input type="hidden" name="form_ts_sig" value="<?php echo esc_attr( $sunflower_form_ts_sig ); ?>" />
 
 		<?php // Honeypot: hidden from humans; bots that fill it are rejected. ?>
 		<div class="comment-form-website" aria-hidden="true" style="position:absolute;left:-5000px;top:auto;width:1px;height:1px;overflow:hidden;">
-			<label for="website"><?php esc_html_e( 'Leave this field empty', 'sunflower-contact-form' ); ?></label>
-			<input id="website" name="website" type="text" tabindex="-1" autocomplete="off" value="" />
+			<label for="<?php echo esc_attr( $sunflower_uid ); ?>-website"><?php esc_html_e( 'Leave this field empty', 'sunflower-contact-form' ); ?></label>
+			<input id="<?php echo esc_attr( $sunflower_uid ); ?>-website" name="website" type="text" tabindex="-1" autocomplete="off" value="" />
 		</div>
 
 		<div class="col-12 col-md-6">
 			<div class="comment-form-comment">
-				<label for="message">
+				<label for="<?php echo esc_attr( $sunflower_uid ); ?>-message">
 					<?php esc_html_e( 'Message', 'sunflower-contact-form' ); ?> <span class="required">*</span></label>
 				<textarea
-					id="message"
+					id="<?php echo esc_attr( $sunflower_uid ); ?>-message"
 					name="message"
 					cols="45"
 					rows="8"
@@ -100,13 +106,13 @@ $sunflower_placeholder_captcha = sprintf( __( 'How much is %s?', 'sunflower-cont
 
 		<div class="col-12 col-md-6">
 			<div class="comment-form-author">
-				<label for="name">
+				<label for="<?php echo esc_attr( $sunflower_uid ); ?>-name">
 					<?php esc_html_e( 'Name', 'sunflower-contact-form' ); ?></label>
 
 				<div class="input-with-icon">
 					<i class="fa-solid fa-user"></i>
 					<input
-						id="name"
+						id="<?php echo esc_attr( $sunflower_uid ); ?>-name"
 						name="name"
 						type="text"
 						value=""
@@ -119,11 +125,11 @@ $sunflower_placeholder_captcha = sprintf( __( 'How much is %s?', 'sunflower-cont
 			</div>
 
 			<div class="comment-form-email">
-				<label for="mail"><?php esc_html_e( 'E-Mail', 'sunflower-contact-form' ); ?></label>
+				<label for="<?php echo esc_attr( $sunflower_uid ); ?>-mail"><?php esc_html_e( 'E-Mail', 'sunflower-contact-form' ); ?></label>
 				<div class="input-with-icon">
 					<i class="fa-solid fa-envelope"></i>
 					<input
-						id="mail"
+						id="<?php echo esc_attr( $sunflower_uid ); ?>-mail"
 						name="mail"
 						type="email"
 						value=""
@@ -138,12 +144,12 @@ $sunflower_placeholder_captcha = sprintf( __( 'How much is %s?', 'sunflower-cont
 
 			<?php if ( $sunflower_display_phone ) : ?>
 			<div class="comment-form-email">
-				<label for="phone"><?php esc_html_e( 'Phone', 'sunflower-contact-form' ); ?></label>
+				<label for="<?php echo esc_attr( $sunflower_uid ); ?>-phone"><?php esc_html_e( 'Phone', 'sunflower-contact-form' ); ?></label>
 
 				<div class="input-with-icon">
 					<i class="fa-solid fa-phone"></i>
 						<input
-							id="phone"
+							id="<?php echo esc_attr( $sunflower_uid ); ?>-phone"
 							name="phone"
 							type="tel"
 							value=""
@@ -158,7 +164,7 @@ $sunflower_placeholder_captcha = sprintf( __( 'How much is %s?', 'sunflower-cont
 
 			<?php if ( $sunflower_show_captcha ) : ?>
 			<div class="comment-form-email">
-				<label for="captcha">
+				<label for="<?php echo esc_attr( $sunflower_uid ); ?>-captcha">
 				<?php
 					/* translators: %s is the arithmetic expression (e.g., "3 + 5") */
 					echo esc_html( sprintf( __( 'How much is %s?', 'sunflower-contact-form' ), $sunflower_captcha_expr ) );
@@ -168,7 +174,7 @@ $sunflower_placeholder_captcha = sprintf( __( 'How much is %s?', 'sunflower-cont
 					<i class="fa-solid fa-calculator"></i>
 
 					<input
-						id="captcha"
+						id="<?php echo esc_attr( $sunflower_uid ); ?>-captcha"
 						name="captcha"
 						type="text"
 						value=""
@@ -195,8 +201,8 @@ $sunflower_placeholder_captcha = sprintf( __( 'How much is %s?', 'sunflower-cont
 
 	<?php
 	// Always emit the post ID so the handler can look up this block's trusted
-	// server-side attributes (recipient + send-copy flag) via $_POST['postId'].
-	echo '<input id="post-id" name="post_id" type="hidden" value="' . esc_attr( get_the_ID() ) . '" />';
+	// server-side attributes via $_POST['postId'].
+	echo '<input name="postId" type="hidden" value="' . esc_attr( get_the_ID() ) . '" />';
 	?>
 
 		</div>
@@ -204,11 +210,10 @@ $sunflower_placeholder_captcha = sprintf( __( 'How much is %s?', 'sunflower-cont
 			<input
 				name="submit"
 				type="submit"
-				id="submit"
 				class="submit"
 				value="<?php echo esc_attr__( 'submit', 'sunflower-contact-form' ); ?>"
 			/>
 		</p>
-		<div id="form-error" class="bg-danger p-4 text-white" style="display:none;"></div>
+		<div class="form-error bg-danger p-4 text-white" style="display:none;"></div>
 	</form>
 </div>
