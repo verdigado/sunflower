@@ -31,6 +31,7 @@
 		'h5',
 		'h6',
 	];
+	const SELECTOR = SELECTORS.join( ', ' );
 
 	// Doppelte rAF: Klasse 'preload' nach dem ersten Paint entfernen
 	requestAnimationFrame( () =>
@@ -44,11 +45,9 @@
 		'(prefers-reduced-motion: reduce)'
 	).matches;
 	if ( ! ( 'IntersectionObserver' in window ) || REDUCED ) {
-		SELECTORS.forEach( ( sel ) =>
-			document.querySelectorAll( sel ).forEach( ( el ) => {
-				el.classList.remove( 'u-fade', 'is-visible' );
-			} )
-		);
+		document.querySelectorAll( SELECTOR ).forEach( ( el ) => {
+			el.classList.remove( 'u-fade', 'is-visible' );
+		} );
 		return;
 	}
 
@@ -91,72 +90,76 @@
 		return EXCLUDE.some( ( selector ) => el.closest( selector ) !== null );
 	};
 
-	const prepareIfBelowFold = ( el ) => {
-		if ( isExcluded( el ) ) {
-			el.classList.remove( 'u-fade' );
-			el.classList.add( 'is-visible' );
-			return;
-		}
-		const rect = el.getBoundingClientRect();
-		// Nur "unter der Falz" vorbereiten, Above-the-fold bleibt sofort sichtbar
-		if ( rect.top > window.innerHeight ) {
-			// Nur einmal hinzufügen, um Reflow zu minimieren
-			if ( ! el.classList.contains( 'u-fade' ) ) {
+	/**
+	 * Fade in what is below the fold; show the rest right away.
+	 *
+	 * All positions are read first and all classes set afterwards. Measuring
+	 * an element right after changing the class of the one before makes the
+	 * browser redo the layout each time - hundreds of times on a long page,
+	 * which held up everything else while the page was loading.
+	 *
+	 * @param {Element[]} elements
+	 */
+	const prepare = ( elements ) => {
+		const fold = window.innerHeight;
+		const belowFold = elements.map(
+			( el ) =>
+				! isExcluded( el ) && el.getBoundingClientRect().top > fold
+		);
+
+		elements.forEach( ( el, index ) => {
+			if ( belowFold[ index ] ) {
 				el.classList.add( 'u-fade' );
+				el.classList.remove( 'is-visible' );
+				io.observe( el );
+			} else {
+				el.classList.remove( 'u-fade' );
+				el.classList.add( 'is-visible' );
 			}
-			// Sichtbar-Status sicher entfernen, falls vorhanden
-			el.classList.remove( 'is-visible' );
-			io.observe( el );
-		} else {
-			// Above-the-fold sofort sichtbar
-			el.classList.remove( 'u-fade' );
-			el.classList.add( 'is-visible' );
-		}
+		} );
 	};
 
 	// Initial: Kandidaten sammeln
-	SELECTORS.forEach( ( sel ) =>
-		document.querySelectorAll( sel ).forEach( prepareIfBelowFold )
-	);
+	prepare( Array.from( document.querySelectorAll( SELECTOR ) ) );
 
 	// Tab-Wechsel: sauber aufräumen / reaktivieren
 	document.addEventListener( 'visibilitychange', () => {
 		if ( document.hidden ) {
 			io.disconnect();
 		} else {
-			SELECTORS.forEach( ( sel ) =>
-				document.querySelectorAll( sel ).forEach( ( el ) => {
-					if (
-						el.classList.contains( 'u-fade' ) &&
-						! el.classList.contains( 'is-visible' )
-					) {
-						io.observe( el );
-					}
-				} )
-			);
+			document.querySelectorAll( SELECTOR ).forEach( ( el ) => {
+				if (
+					el.classList.contains( 'u-fade' ) &&
+					! el.classList.contains( 'is-visible' )
+				) {
+					io.observe( el );
+				}
+			} );
 		}
 	} );
 
 	// Dynamisch hinzugefügte Nodes behandeln
 	const mo = new MutationObserver( ( muts ) => {
+		const added = new Set();
+
 		muts.forEach( ( m ) => {
 			m.addedNodes.forEach( ( node ) => {
 				if ( ! ( node instanceof Element ) ) {
 					return;
 				}
 
-				if ( SELECTORS.some( ( sel ) => node.matches( sel ) ) ) {
-					prepareIfBelowFold( node );
+				if ( node.matches( SELECTOR ) ) {
+					added.add( node );
 				}
-				if ( typeof node.querySelectorAll === 'function' ) {
-					SELECTORS.forEach( ( sel ) => {
-						node.querySelectorAll( sel ).forEach(
-							prepareIfBelowFold
-						);
-					} );
-				}
+				node.querySelectorAll( SELECTOR ).forEach( ( el ) =>
+					added.add( el )
+				);
 			} );
 		} );
+
+		if ( added.size ) {
+			prepare( Array.from( added ) );
+		}
 	} );
 	mo.observe( document.body, { childList: true, subtree: true } );
 } )();
