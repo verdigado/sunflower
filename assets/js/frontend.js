@@ -1354,7 +1354,8 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		} );
 } );
 
-// Headline mit Hinterlegung bei Umbruch: Hinterlegung raus
+// Headline mit Hinterlegung bei Umbruch: Hinterlegung raus – nur, wenn der
+// schräge Balken dabei zerbricht, siehe isBrokenWrappedMark().
 
 ( function () {
 	let resizeTimeout;
@@ -1374,6 +1375,26 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		}
 
 		return rects.length > 1;
+	}
+
+	/**
+	 * Whether a wrapped mark breaks its skewed bar.
+	 *
+	 * With one or two marks in a heading each mark is an inline-block (see
+	 * _headings.scss). When it wraps, the box simply grows and the ::before
+	 * bar grows with it, so the mark keeps its bar and its white text, as on
+	 * the desktop. From three marks on they are display: inline, and an
+	 * absolutely positioned ::before on a wrapped inline no longer sits behind
+	 * the text. Only that case is flattened below.
+	 *
+	 * @param {HTMLElement} mark
+	 * @return {boolean} True if the mark wraps and its bar would break.
+	 */
+	function isBrokenWrappedMark( mark ) {
+		return (
+			getComputedStyle( mark ).display === 'inline' &&
+			isMultilineMark( mark )
+		);
 	}
 
 	function getHeadlineColor( heading ) {
@@ -1572,7 +1593,7 @@ document.addEventListener( 'DOMContentLoaded', function () {
 			let hasMultiline = false;
 
 			marks.forEach( function ( mark ) {
-				if ( ! hasMultiline && isMultilineMark( mark ) ) {
+				if ( ! hasMultiline && isBrokenWrappedMark( mark ) ) {
 					hasMultiline = true;
 				}
 			} );
@@ -1604,6 +1625,10 @@ document.addEventListener( 'DOMContentLoaded', function () {
 				m.style.setProperty( 'margin-right', '0', 'important' );
 				if ( newColor ) {
 					m.style.setProperty( 'color', newColor, 'important' );
+					// The text now has the heading colour of the background,
+					// so the bar has to go as well - left in the mark colour
+					// it would put, say, tanne text on a klee bar.
+					m.style.setProperty( '--bg', 'transparent' );
 				}
 				if ( needsShadow ) {
 					m.style.setProperty(
