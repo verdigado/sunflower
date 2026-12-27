@@ -55,7 +55,7 @@ function sunflower_rest_api_media_creator() {
 			// The creator may contain links, so allow post HTML but nothing else.
 			// Runs on every write, whether from the media form or the REST API.
 			'sanitize_callback' => static function ( $value ) {
-				return is_string( $value ) ? wp_kses_post( $value ) : '';
+				return is_string( $value ) ? sunflower_kses_post_without_forms( $value ) : '';
 			},
 			'auth_callback'     => function () {
 				return current_user_can( 'edit_posts' );
@@ -202,7 +202,7 @@ function sunflower_add_creator_to_image_block( $block_content, $block ) {
 			if ( ! empty( $creator ) ) {
 				$block_content = preg_replace(
 					'/(<\/div>\s*)$/s',
-					'<p class="sunflower-photo-credit">' . wp_kses_post( $creator ) . '</p>$1',
+					'<p class="sunflower-photo-credit">' . sunflower_kses_post_without_forms( $creator ) . '</p>$1',
 					$block_content
 				);
 			} elseif ( 'strict' === $creator_setting ) {
@@ -236,14 +236,14 @@ function sunflower_add_creator_to_image_block( $block_content, $block ) {
 					// Extend figcaption.
 					$block_content = preg_replace(
 						'/(<figcaption[^>]*>)/',
-						'$1' . wp_kses_post( $creator ) . ' | ',
+						'$1' . sunflower_kses_post_without_forms( $creator ) . ' | ',
 						$block_content
 					);
 				} else {
 					// No figcaption present yet: add it.
 					$block_content = preg_replace(
 						'/(<\/figure>)/',
-						'<figcaption>' . wp_kses_post( $creator ) . '</figcaption>$1',
+						'<figcaption>' . sunflower_kses_post_without_forms( $creator ) . '</figcaption>$1',
 						$block_content
 					);
 				}
