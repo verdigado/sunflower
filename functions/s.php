@@ -288,6 +288,10 @@ function sunflower_get_constant( $constant ) {
 add_filter(
 	'wp_kses_allowed_html',
 	static function ( $allowed_tags, $context ) { // phpcs:ignore
+		if ( 'post' !== $context ) {
+			return $allowed_tags;
+		}
+
 		$allowed_tags['form']     = array(
 			'action' => 1,
 			'method' => 1,
