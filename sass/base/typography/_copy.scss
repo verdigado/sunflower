@@ -31,6 +31,8 @@ pre {
     padding: 1.6em;
 }
 
+// tt, acronym and big are obsolete, but older posts may still contain them.
+// stylelint-disable selector-no-deprecated -- legacy content
 code,
 kbd,
 tt,
@@ -53,3 +55,4 @@ ins {
 big {
     font-size: 125%;
 }
+// stylelint-enable selector-no-deprecated
