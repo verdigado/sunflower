@@ -36,6 +36,7 @@
     "dir-archiver": "^2.2.0",
     "eslint": "^10.11.0",
     "globals": "^16.5.0",
+    "pa11y": "^10.0",
     "rtlcss": "^3.5.0",
     "sass": "^1.97.3",
     "stylelint": "^17.16.0"
@@ -82,13 +83,10 @@
     "jquery-slim": "^3.0.0",
     "leaflet": "^1.9.3",
     "lightbox2": "^2.12.0",
-    "masonry-layout": "^4.2.2",
-    "pa11y": "^10.0"
+    "masonry-layout": "^4.2.2"
   },
   "overrides": {
     "ws": "^8.18.0",
-    "lighthouse": "^12.1.0",
-    "puppeteer-core": "^22.13.1",
     "typescript": "^5.9.3"
   }
 }
