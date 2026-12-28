@@ -30,7 +30,7 @@
     "@wordpress/hooks": "^4.56.0",
     "@wordpress/i18n": "^6.29.0",
     "@wordpress/icons": "^17.0.0",
-    "@wordpress/scripts": "^36.0.0",
+    "@wordpress/scripts": "^38.0.1",
     "@wordpress/server-side-render": "^6.32.0",
     "@wordpress/stylelint-config": "^26.0.0",
     "dir-archiver": "^2.2.0",
