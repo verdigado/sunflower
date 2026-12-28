@@ -219,7 +219,7 @@ if ( ! function_exists( 'sunflower_post_thumbnail' ) ) :
 			if ( $show_caption ) {
 				$caption = array_filter(
 					array(
-						$creator,
+						sunflower_kses_post_without_forms( (string) $creator ),
 						get_post( get_post_thumbnail_id() )?->post_excerpt,
 					)
 				);

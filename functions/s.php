@@ -284,39 +284,3 @@ function sunflower_get_constant( $constant ) {
 
 	return constant( $constant );
 }
-
-add_filter(
-	'wp_kses_allowed_html',
-	static function ( $allowed_tags, $context ) { // phpcs:ignore
-		$allowed_tags['form']     = array(
-			'action' => 1,
-			'method' => 1,
-			'id'     => 1,
-			'class'  => 1,
-		);
-		$allowed_tags['input']    = array(
-			'id'        => 1,
-			'class'     => 1,
-			'name'      => 1,
-			'type'      => 1,
-			'value'     => 1,
-			'size'      => 1,
-			'maxlength' => 1,
-			'required'  => 1,
-		);
-		$allowed_tags['textarea'] = array(
-			'action'    => 1,
-			'method'    => 1,
-			'id'        => 1,
-			'class'     => 1,
-			'name'      => 1,
-			'cols'      => 1,
-			'rows'      => 1,
-			'maxlength' => 1,
-			'required'  => 1,
-		);
-		return $allowed_tags;
-	},
-	10,
-	2
-);

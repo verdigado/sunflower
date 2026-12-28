@@ -112,7 +112,7 @@ function sunflower_icalimport( $url = false, $auto_categories = false ) {
 		// Make plain URLs and e-mail addresses in the description clickable
 		// before newlines are converted, so links pasted into the iCal
 		// DESCRIPTION (e.g. from Nextcloud) become usable (#1155).
-		$post_content = sprintf( '<!-- wp:paragraph --><p>%s</p><!-- /wp:paragraph -->', nl2br( make_clickable( wp_kses_post( (string) $event->DESCRIPTION ) ) ) ); // phpcs:ignore
+		$post_content = sprintf( '<!-- wp:paragraph --><p>%s</p><!-- /wp:paragraph -->', nl2br( make_clickable( sunflower_kses_post_without_forms( (string) $event->DESCRIPTION ) ) ) ); // phpcs:ignore
 
 		// The iCal URL field may omit the scheme (e.g. "www.example.com");
 		// normalise it once for both the link below and the stored meta (#1154).
