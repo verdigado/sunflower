@@ -8,7 +8,7 @@
 		"style-rtl.css"
     ],
     "rules": {
-        "@stylistic/indentation": 4,
+        "@stylistic/scss/indentation": 4,
         "font-family-no-missing-generic-family-keyword": null,
         "no-descending-specificity": null,
         "block-no-empty": null,
