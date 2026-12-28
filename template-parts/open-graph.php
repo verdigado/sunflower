@@ -39,18 +39,22 @@ $sunflower_is_yoast_active = defined( 'WPSEO_FILE' );
 if ( 'checked' === $sunflower_schema_org && false === $sunflower_is_yoast_active ) {
 
 	printf( '<meta property="og:site_name" content="%s">' . "\n", esc_attr( get_bloginfo( 'name' ) ) );
-	printf(
-		'<script type="application/ld+json">
-			{
-			"@context" : "https://schema.org",
-			"@type" : "WebSite",
-			"name" : "%s",
-			"url" : "%s"
-			}
-			</script>' . "\n",
-		esc_attr( get_bloginfo( 'name' ) ),
-		esc_url( get_home_url() )
+
+	// The @id lets other JSON-LD entries reference the site, e.g. via isPartOf.
+	// wp_json_encode() does the quoting; the site name is stored with HTML entities.
+	$sunflower_home_url = esc_url_raw( home_url( '/' ) );
+	$sunflower_jsonld   = array(
+		'@context' => 'https://schema.org',
+		'@type'    => 'WebSite',
+		'@id'      => $sunflower_home_url . '#website',
+		'name'     => html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
+		'url'      => $sunflower_home_url,
 	);
 
+	// JSON_HEX_TAG keeps a literal "</script>" in the site name from closing the element.
+	printf(
+		'<script type="application/ld+json">%s</script>' . "\n",
+		wp_json_encode( $sunflower_jsonld, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	);
 }
 ?>
