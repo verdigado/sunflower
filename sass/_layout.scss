@@ -659,9 +659,14 @@ form[role="search"] {
         border-radius: 23px;
     }
 
-    button[type="submit"] {
+    // Only the icon buttons are square, the text button keeps its padding.
+    .search-submit,
+    .wp-block-search__button.has-icon {
         padding: 0;
         width: 46px;
+    }
+
+    button[type="submit"] {
 
         &:hover {
             border: 2px solid map.get($custom-colors, "schwarzwald");
