@@ -87,6 +87,12 @@ class SunflowerEventSettingsPage {
 								<div class="sunflower-import-error">
 									<strong><?php echo esc_html__( 'Error:', 'sunflower' ); ?></strong><br>
 									<?php echo esc_html( $report['error'] ); ?>
+									<?php if ( ! empty( $report['help'] ) ) : ?>
+										<br>
+										<a href="<?php echo esc_url( $report['help'] ); ?>" target="_blank" rel="noopener noreferrer">
+											<?php echo esc_html__( 'More about this in the documentation', 'sunflower' ); ?>
+										</a>
+									<?php endif; ?>
 								</div>
 
 							<?php else : ?>

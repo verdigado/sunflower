@@ -66,6 +66,20 @@ In der grünen Wolke gibt es auch einen Service für grüne Mitglieder und Glied
 
 Eine bebilderte Anleitung findest du auch [hier](https://gcms-intern.de/anleitungen/single/termine-anlegen#c892817).
 
+### Kalender im eigenen Netz (z. B. Nextcloud auf demselben Server)
+
+Aus Sicherheitsgründen lädt WordPress keine Adressen aus dem lokalen oder privaten Netz. Dazu gehören `localhost`, `127.0.0.1` und private Adressen wie `10.x.x.x`, `172.16.x.x` bis `172.31.x.x` und `192.168.x.x`. Außerdem sind nur die Ports 80, 443 und 8080 erlaubt. So kann eine Kalender-URL nicht missbraucht werden, um interne Dienste abzufragen.
+
+Läuft Dein Kalender, z. B. eine Nextcloud, auf demselben Server oder im selben internen Netz wie WordPress, schlägt der Import deshalb fehl. In den Sunflower-Einstellungen unter `Sunflower > Termine` steht dann beim Import eine Meldung wie *„Die Kalender-URL zeigt auf eine Adresse im lokalen oder privaten Netz“* oder ein Hinweis auf den nicht erlaubten Port.
+
+Wenn das so gewollt ist, kannst Du den Host des Kalenders in der *wp-config.php* ausdrücklich erlauben:
+
+``define('SUNFLOWER_ICAL_ALLOWED_HOSTS', 'cloud.example.org');``
+
+Mehrere Hosts trennst Du mit Komma, z. B. `'cloud.example.org, 127.0.0.1'`. Einzutragen ist nur der Hostname aus der Kalender-URL, ohne `https://`, Pfad und Port. Für erlaubte Hosts ist jeder Port zulässig. Die Ausnahme gilt nur für den Kalender-Import, alle anderen Anfragen von WordPress bleiben geschützt.
+
+Trage nur Hosts ein, denen Du vertraust: Jeder, der die Kalender-URLs in den Einstellungen ändern kann, kann dann Adressen auf diesen Hosts abrufen lassen.
+
 ### Import-Häufigkeit festlegen
 Standardmäßig holt sich *Sunflower* alle drei Stunden neue Daten vom externen Kalender. Um diese Zeit zu ändern, kannst Du in der wp-config.php folgendes eintragen:
 
