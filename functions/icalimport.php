@@ -98,11 +98,18 @@ function sunflower_icalimport( $url = false, $auto_categories = false ) {
 			$wp_id = get_the_ID();
 		}
 
-		$title        = isset( $event->SUMMARY ) ? $event->SUMMARY->getValue() : __( 'Event', 'sunflower' ); // phpcs:ignore
-		$post_content = sprintf( '<!-- wp:paragraph --><p>%s</p><!-- /wp:paragraph -->', nl2br( (string) $event->DESCRIPTION ) ); // phpcs:ignore
+		// The feed is third-party input. WordPress only filters post data for users
+		// without unfiltered_html, and the import runs in whichever request comes
+		// first - possibly an administrator's. So sanitize explicitly here.
+		$title        = isset( $event->SUMMARY ) ? sanitize_text_field( (string) $event->SUMMARY->getValue() ) : __( 'Event', 'sunflower' ); // phpcs:ignore
+		$post_content = sprintf( '<!-- wp:paragraph --><p>%s</p><!-- /wp:paragraph -->', nl2br( sunflower_kses_post_without_forms( (string) $event->DESCRIPTION ) ) ); // phpcs:ignore
 
-		if ( isset( $event->URL ) && filter_var( (string) $event->URL, FILTER_VALIDATE_URL ) ) { // phpcs:ignore
-			$post_content .= sprintf( '<!-- wp:paragraph --><p><a href="%1$s" title="%2$s" target="_blank">%3$s&nbsp;<i class="fa-solid fa-up-right-from-square"></i></a></p><!-- /wp:paragraph -->', (string) $event->URL, __( 'Open link in a new tab', 'default' ), __( 'More Information', 'sunflower' ) );  // phpcs:ignore
+		// Only http(s): FILTER_VALIDATE_URL alone would also pass "javascript://".
+		$event_url = isset( $event->URL ) ? (string) $event->URL : ''; // phpcs:ignore
+		$event_url = filter_var( $event_url, FILTER_VALIDATE_URL ) ? esc_url_raw( $event_url, array( 'http', 'https' ) ) : '';
+
+		if ( $event_url ) {
+			$post_content .= sprintf( '<!-- wp:paragraph --><p><a href="%1$s" title="%2$s" target="_blank">%3$s&nbsp;<i class="fa-solid fa-up-right-from-square"></i></a></p><!-- /wp:paragraph -->', esc_url( $event_url ), esc_attr__( 'Open link in a new tab', 'default' ), esc_html__( 'More Information', 'sunflower' ) );
 		}
 
 		$post = array(
@@ -153,7 +160,7 @@ function sunflower_icalimport( $url = false, $auto_categories = false ) {
 		update_post_meta( $id, '_sunflower_event_source', md5( $url ) );
 
 		if ( isset( $event->LOCATION ) ) { // phpcs:ignore
-			update_post_meta( $id, '_sunflower_event_location_name', (string) $event->LOCATION ); // phpcs:ignore
+			update_post_meta( $id, '_sunflower_event_location_name', sanitize_text_field( (string) $event->LOCATION ) ); // phpcs:ignore
 
 			if ( ! filter_var( (string) $event->LOCATION, FILTER_VALIDATE_URL ) ) { // phpcs:ignore
 				$coordinates = sunflower_geocode( (string) $event->LOCATION ); // phpcs:ignore
@@ -167,11 +174,11 @@ function sunflower_icalimport( $url = false, $auto_categories = false ) {
 			}
 		}
 
-		if ( isset( $event->URL ) ) { // phpcs:ignore
-			update_post_meta( $id, '_sunflower_event_url', (string) $event->URL ); // phpcs:ignore
+		if ( $event_url ) {
+			update_post_meta( $id, '_sunflower_event_url', $event_url );
 		}
 
-		$categories  = $event->CATEGORIES ?? ''; // phpcs:ignore
+		$categories  = sanitize_text_field( (string) ( $event->CATEGORIES ?? '' ) ); // phpcs:ignore
 		$categories .= ( $auto_categories ) ? ',' . $auto_categories : '';
 		if ( '' === $categories ) {
 			continue;
