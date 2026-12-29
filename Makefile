@@ -42,17 +42,8 @@ deploy-server-only:
 childtheme-deploy:
 	rsync ../sunflower-child.zip sharepic:/var/www/sunflower-theme.de/updateserver/
 
-publish:
-	@echo "Latest tag was: "
-	@git describe --tags --abbrev=0
-	@read -p "which version do you want to publish now (start with number, NO v): " newversion; \
-	sed -i  "s/Version.*/Version:\ $$newversion/" "sass/style.scss" && \
-	php create-changelog.php $$newversion && \
-	git checkout -B deploy && \
-	git add sass/style.scss changelog.html && git commit -m "publishing version $$newversion" && \
-	git push --set-upstream origin deploy
-#	git tag "v$$newversion"
-#	git push && git push --tags
+# publish target removed in favor of automated GitHub Action release process
+# like Sunflower 26, see .github/workflows/build-deploy.yml
 
 
 mkdocs-serve:

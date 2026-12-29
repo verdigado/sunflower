@@ -57,12 +57,20 @@ Fertig.
 
 ## Publishing
 
-Das Deployment läuft über GitHub Actions. Beim Erstellen eines Releases wird das CSS und JavaScript gebaut und das ZIP-Archiv gepackt und auf dem Updateserver https://sunflower-theme.de kopiert.
+Das Deployment läuft vollständig automatisiert über GitHub Actions und wird durch das Erstellen eines GitHub Releases ausgelöst. Sunflower 2.2 wird auf dem Branch `2.2.x` gepflegt.
 
-Wichtig: Vor dem Release die Versions-Nummer in `sass/style.scss` anpassen!
+1. **GitHub Release erstellen:**
+    - Auf GitHub ein neues Release erstellen
+    - Ziel-Branch (*Target*): `2.2.x`
+    - Tag-Format: `v2.2.22` (mit `v`-Prefix)
+    - *Set as the latest release* nicht anhaken: „Latest“ soll Sunflower 26 bleiben.
+    - Die GitHub Action *Build and Deploy* wird automatisch ausgelöst
 
-Dazu kann man den Schritt `publish` des Makefiles nutzen:
+2. **Automatischer Ablauf:**
+    - **Version:** Die Action prüft, ob die Version in `sass/style.scss` dem Release-Tag entspricht. Auf `2.2.x` steht sie bereits auf der nächsten Version.
+    - **Build:** Baut CSS, RTL-CSS und JavaScript.
+    - **Artifacts:** Erstellt das ZIP-Bundle und lädt es als Release-Artifact hoch.
+    - **Deploy:** Deployt ZIP, Versionsdatei und Changelog auf den Updateserver und aktualisiert die Demoseite.
+    - **Post-Release Bump:** Der Workflow erhöht die Versionsnummer in `sass/style.scss` auf das nächste Patch-Level, erzeugt das Changelog neu und öffnet dafür einen Pull Request gegen `2.2.x`. Nach dem Mergen ist `2.2.x` bereit für das nächste Release.
 
-`make publish`
-
-Dadurch wird ein neuer Branch `deploy` angelegt, die Versions-Nummer in `sass/style.scss` gesetzt, das Changelog aktualisiert und der Branch gepusht.
+**Wichtig:** Da die Action die Version in `sass/style.scss` prüft, muss für Minor-Releases die Nummer in der Datei vor dem Release manuell auf `2.2.x` aktualisiert werden.

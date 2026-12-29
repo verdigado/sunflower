@@ -60,7 +60,9 @@ https://chatbegruenung.de/channel/sunflower-wordpress
 see Makefile for tasks
 
 #### Publishing
-see Documentation in *mkdocs/docs* for more details
+Releases are built and deployed automatically via GitHub Actions when a [GitHub Release](https://github.com/verdigado/sunflower/releases) is created with target `2.2.x` and a matching `v`-prefixed tag (e.g. `v2.2.22`). The branch always carries the upcoming version; after a release, the workflow opens a pull request that bumps it to the next patch level.
+
+See *mkdocs/docs/development.md* for more details.
 
 ### Contributing
 see Documentation in *mkdocs/docs* for more details
