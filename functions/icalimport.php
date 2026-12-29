@@ -22,9 +22,18 @@ use Sabre\VObject\Reader;
 function sunflower_icalimport( $url = false, $auto_categories = false ) {
 	// The "safe" variant refuses URLs that point into the local or private
 	// network, so a feed URL cannot be used to reach internal services.
+	// Hosts listed in SUNFLOWER_ICAL_ALLOWED_HOSTS are let through on purpose.
+	add_filter( 'http_request_host_is_external', 'sunflower_ical_host_is_allowed', 10, 2 );
+	add_filter( 'http_allowed_safe_ports', 'sunflower_ical_allowed_ports', 10, 3 );
+
 	$ical_response = wp_safe_remote_get( $url );
-	if ( is_wp_error( $ical_response ) ) {
-		return $ical_response->get_error_message();
+	$error         = is_wp_error( $ical_response ) ? sunflower_ical_request_error( (string) $url, $ical_response ) : null;
+
+	remove_filter( 'http_request_host_is_external', 'sunflower_ical_host_is_allowed', 10 );
+	remove_filter( 'http_allowed_safe_ports', 'sunflower_ical_allowed_ports', 10 );
+
+	if ( $error ) {
+		return $error;
 	}
 
 	try {
@@ -210,6 +219,137 @@ function sunflower_icalimport( $url = false, $auto_categories = false ) {
 }
 
 /**
+ * Get the hosts from SUNFLOWER_ICAL_ALLOWED_HOSTS.
+ *
+ * The constant may be a comma-separated string or an array of host names
+ * or IP addresses, e.g. define( 'SUNFLOWER_ICAL_ALLOWED_HOSTS', 'cloud.example.org, 127.0.0.1' ).
+ *
+ * @return string[] Lower-case host names.
+ */
+function sunflower_ical_allowed_hosts() {
+	$hosts = sunflower_get_constant( 'SUNFLOWER_ICAL_ALLOWED_HOSTS' );
+
+	if ( is_string( $hosts ) ) {
+		$hosts = explode( ',', $hosts );
+	}
+
+	if ( ! is_array( $hosts ) ) {
+		return array();
+	}
+
+	$hosts = array_map(
+		static fn ( $host ) => strtolower( trim( (string) $host, " \t\n\r\0\x0B." ) ),
+		$hosts
+	);
+
+	return array_values( array_filter( $hosts ) );
+}
+
+/**
+ * Let allowed hosts pass WordPress' check for local and private addresses.
+ *
+ * Only active during the iCal request, see sunflower_icalimport().
+ *
+ * @param bool   $external Whether WordPress treats the host as external.
+ * @param string $host     The host name of the requested URL.
+ */
+function sunflower_ical_host_is_allowed( $external, $host ) {
+	return $external || in_array( strtolower( (string) $host ), sunflower_ical_allowed_hosts(), true );
+}
+
+/**
+ * Allow any port on allowed hosts, e.g. a Nextcloud on localhost:8443.
+ *
+ * Only active during the iCal request, see sunflower_icalimport().
+ *
+ * @param int[]  $ports The ports WordPress allows (80, 443 and 8080 by default).
+ * @param string $host  The host name of the requested URL.
+ * @param string $url   The requested URL.
+ */
+function sunflower_ical_allowed_ports( $ports, $host, $url ) {
+	$port = wp_parse_url( (string) $url, PHP_URL_PORT );
+
+	if ( $port && in_array( strtolower( (string) $host ), sunflower_ical_allowed_hosts(), true ) ) {
+		$ports[] = (int) $port;
+	}
+
+	return $ports;
+}
+
+/**
+ * Explain why the request for an iCal feed failed.
+ *
+ * WordPress answers every URL it refuses with "A valid URL was not provided",
+ * whether the host is in a private network, the port is not allowed or the
+ * host name does not resolve. Find out which one it is.
+ *
+ * @param string   $url   The URL of the feed.
+ * @param WP_Error $error The error of the request.
+ * @return WP_Error The error to report. Refusals that SUNFLOWER_ICAL_ALLOWED_HOSTS
+ *                  can lift carry a link to the documentation in the data field "help".
+ */
+function sunflower_ical_request_error( $url, $error ) {
+	// The core message for refused URLs; any other error is clear enough.
+	if ( __( 'A valid URL was not provided.', 'default' ) !== $error->get_error_message() ) {
+		return $error;
+	}
+
+	$parts = wp_parse_url( $url );
+	$host  = isset( $parts['host'] ) ? trim( (string) $parts['host'], '.' ) : '';
+
+	if ( '' === $host || empty( $parts['scheme'] ) ) {
+		return $error;
+	}
+
+	if ( isset( $parts['user'] ) || isset( $parts['pass'] ) ) {
+		return new WP_Error( 'sunflower_ical_credentials', __( 'The calendar URL must not contain a user name or password.', 'sunflower' ) );
+	}
+
+	$help = array( 'help' => 'https://sunflower-theme.de/documentation26/events/#kalender-im-eigenen-netz-z-b-nextcloud-auf-demselben-server' );
+
+	// Check the host alone, without the port.
+	if ( ! wp_http_validate_url( $parts['scheme'] . '://' . $host . '/' ) ) {
+		$ip = filter_var( $host, FILTER_VALIDATE_IP ) ? $host : gethostbyname( $host );
+
+		if ( $ip === $host && ! filter_var( $host, FILTER_VALIDATE_IP ) ) {
+			/* translators: %s: host name */
+			return new WP_Error( 'sunflower_ical_unresolved', sprintf( __( 'The host name %s could not be resolved.', 'sunflower' ), $host ) );
+		}
+
+		return new WP_Error(
+			'sunflower_ical_local_host',
+			sprintf(
+				/* translators: 1: host name, 2: IP address */
+				__( 'The calendar URL points to a local or private network address (%1$s, %2$s). For security reasons, WordPress does not load such addresses. If the calendar runs in your own network on purpose, allow the host with SUNFLOWER_ICAL_ALLOWED_HOSTS in the wp-config.php.', 'sunflower' ),
+				$host,
+				$ip
+			),
+			$help
+		);
+	}
+
+	if ( ! empty( $parts['port'] ) ) {
+		return new WP_Error(
+			'sunflower_ical_port',
+			sprintf(
+				/* translators: 1: port, 2: host name */
+				__( 'For security reasons, WordPress only loads URLs on the ports 80, 443 and 8080, not on port %1$d. Use one of these ports, or allow the host %2$s with SUNFLOWER_ICAL_ALLOWED_HOSTS in the wp-config.php.', 'sunflower' ),
+				(int) $parts['port'],
+				$host
+			),
+			$help
+		);
+	}
+
+	// The URL itself is fine, so the server must have redirected somewhere refused.
+	return new WP_Error(
+		'sunflower_ical_redirect',
+		__( 'The calendar server redirected to an address that WordPress refuses to load, e.g. in a local or private network. Use the final address of the calendar, or allow its host with SUNFLOWER_ICAL_ALLOWED_HOSTS in the wp-config.php.', 'sunflower' ),
+		$help
+	);
+}
+
+/**
  * Ensure an event URL has a scheme so it validates and links absolutely.
  *
  * The iCal URL field may hold a URL without a scheme (e.g. "www.example.com").
@@ -368,7 +508,8 @@ function sunflower_import_icals( $force = false ) {
 		} else {
 			$report[ $index ] = array(
 				'url'            => $url,
-				'error'          => $response,
+				'error'          => is_wp_error( $response ) ? $response->get_error_message() : $response,
+				'help'           => is_wp_error( $response ) ? ( $response->get_error_data()['help'] ?? '' ) : '',
 				'new_events'     => 0,
 				'updated_events' => 0,
 				'deleted_events' => 0,

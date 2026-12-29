@@ -1326,6 +1326,36 @@ msgctxt "Font family name"
 msgid "GrueneType Neue"
 msgstr ""
 
+#: functions/icalimport.php
+msgid "The calendar URL must not contain a user name or password."
+msgstr "Die Kalender-URL darf keinen Benutzernamen und kein Passwort enthalten."
+
+#. translators: %s: host name
+#: functions/icalimport.php
+#, php-format
+msgid "The host name %s could not be resolved."
+msgstr "Der Hostname %s konnte nicht aufgelöst werden."
+
+#. translators: 1: host name, 2: IP address
+#: functions/icalimport.php
+#, php-format
+msgid "The calendar URL points to a local or private network address (%1$s, %2$s). For security reasons, WordPress does not load such addresses. If the calendar runs in your own network on purpose, allow the host with SUNFLOWER_ICAL_ALLOWED_HOSTS in the wp-config.php."
+msgstr "Die Kalender-URL zeigt auf eine Adresse im lokalen oder privaten Netz (%1$s, %2$s). Aus Sicherheitsgründen lädt WordPress solche Adressen nicht. Wenn der Kalender absichtlich in Deinem eigenen Netz läuft, erlaube den Host mit SUNFLOWER_ICAL_ALLOWED_HOSTS in der wp-config.php."
+
+#. translators: 1: port, 2: host name
+#: functions/icalimport.php
+#, php-format
+msgid "For security reasons, WordPress only loads URLs on the ports 80, 443 and 8080, not on port %1$d. Use one of these ports, or allow the host %2$s with SUNFLOWER_ICAL_ALLOWED_HOSTS in the wp-config.php."
+msgstr "Aus Sicherheitsgründen lädt WordPress nur URLs auf den Ports 80, 443 und 8080, nicht auf Port %1$d. Verwende einen dieser Ports oder erlaube den Host %2$s mit SUNFLOWER_ICAL_ALLOWED_HOSTS in der wp-config.php."
+
+#: functions/icalimport.php
+msgid "The calendar server redirected to an address that WordPress refuses to load, e.g. in a local or private network. Use the final address of the calendar, or allow its host with SUNFLOWER_ICAL_ALLOWED_HOSTS in the wp-config.php."
+msgstr "Der Kalender-Server hat auf eine Adresse weitergeleitet, die WordPress nicht lädt, z. B. im lokalen oder privaten Netz. Verwende die endgültige Adresse des Kalenders oder erlaube ihren Host mit SUNFLOWER_ICAL_ALLOWED_HOSTS in der wp-config.php."
+
+#: functions/options/class-sunflowereventsettingspage.php
+msgid "More about this in the documentation"
+msgstr "Mehr dazu in der Dokumentation"
+
 #~ msgid "Form not sent. Captcha wrong. Please try again."
 #~ msgstr ""
 #~ "Das Formular konnte nicht gesendet werden, weil die Rechnung (Captcha) "
