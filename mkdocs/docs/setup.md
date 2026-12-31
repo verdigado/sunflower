@@ -31,6 +31,17 @@ Lege zunächst das Hauptmenü und ggf. auch die weiteren Menüs an und lege dere
 ## Startseite
 Für die Startseite kannst Du die Musterinhalte der Demoseite verwenden. [mehr](homepage.md)
 
+## Buttons "Spenden" und "Mitglied werden" in der Kopfzeile
+
+Im grünen Bereich der Kopfzeile kannst Du die Buttons "Spenden" und "Mitglied werden" anzeigen: rechts neben dem Namen der Webseite, auf dem Smartphone darunter. Trage dazu unter
+`Sunflower -> Einstellungen`
+die Adresse ein, auf die der jeweilige Button verlinken soll:
+
+- **Header-Button "Spenden"**: zum Beispiel die Seite mit Eurem Spendenkonto oder Spendenformular
+- **Header-Button "Mitglied werden"**: zum Beispiel `https://www.gruene.de/mitglied-werden`
+
+Beide Buttons sind optional. Ist ein Feld leer, wird der Button nicht angezeigt. Die Buttons gibt es nur im Header-Layout "Standard".
+
 ## Social-Media-Profile
 
 ### Icons in der Fußzeile

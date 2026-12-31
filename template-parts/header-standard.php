@@ -51,7 +51,15 @@
 			</div>
 		</nav>
 
-		<div class="container-fluid bloginfo bg-primary">
+		<?php
+		$sunflower_header_buttons = array_filter(
+			array(
+				__( 'Donate', 'sunflower' )          => sunflower_get_setting( 'sunflower_donate_url' ),
+				__( 'Become a member', 'sunflower' ) => sunflower_get_setting( 'sunflower_membership_url' ),
+			)
+		);
+		?>
+		<div class="container-fluid bloginfo bg-primary<?php echo $sunflower_header_buttons ? ' has-buttons' : ''; ?>">
 			<div class="container d-flex align-items-center">
 				<div class="img-container
 				<?php
@@ -76,7 +84,7 @@
 					}
 					?>
 				</div>
-				<div>
+				<div class="bloginfo-text">
 					<a href="<?php echo esc_url( get_home_url() ); ?>" class="d-block h5 text-white bloginfo-name no-link">
 						<?php esc_attr( bloginfo( 'name' ) ); ?>
 					</a>
@@ -90,6 +98,15 @@
 					}
 					?>
 				</div>
+				<?php if ( $sunflower_header_buttons ) : ?>
+				<div class="bloginfo-buttons">
+					<?php
+					foreach ( $sunflower_header_buttons as $sunflower_label => $sunflower_url ) {
+						printf( '<a href="%s">%s</a>', esc_url( $sunflower_url ), esc_html( $sunflower_label ) );
+					}
+					?>
+				</div>
+				<?php endif; ?>
 			</div>
 		</div>
 
