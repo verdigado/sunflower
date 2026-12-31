@@ -567,6 +567,26 @@ msgid "Show social media icons in header"
 msgstr "Social-Media-Icons im Header anzeigen"
 
 #: functions/options/class-sunflowersettingspage.php:175
+msgid "Header button \"Donate\""
+msgstr "Header-Button \"Spenden\""
+
+#: functions/options/class-sunflowersettingspage.php:187
+msgid "Header button \"Become a member\""
+msgstr "Header-Button \"Mitglied werden\""
+
+#: functions/options/class-sunflowersettingspage.php:315
+msgid "Address the button links to. Leave empty to hide the button. Only shown in the \"Standard\" header layout."
+msgstr "Adresse, auf die der Button verlinkt. Leer lassen, um den Button auszublenden. Wird nur im Header-Layout \"Standard\" angezeigt."
+
+#: template-parts/header-standard.php:57
+msgid "Donate"
+msgstr "Spenden"
+
+#: template-parts/header-standard.php:58
+msgid "Become a member"
+msgstr "Mitglied werden"
+
+#: functions/options/class-sunflowersettingspage.php:175
 msgid "Show list of categories on category archive"
 msgstr "Zeige Liste von Kategorien auf Kategorie-Seite"
 

@@ -171,6 +171,30 @@ class SunflowerSettingsPage {
 		);
 
 		add_settings_field(
+			'sunflower_donate_url',
+			__( 'Header button "Donate"', 'sunflower' ),
+			$this->render_header_button_url_field( ... ),
+			'sunflower-setting-admin',
+			'sunflower_layout',
+			array(
+				'field'     => 'sunflower_donate_url',
+				'label_for' => 'sunflower_donate_url',
+			)
+		);
+
+		add_settings_field(
+			'sunflower_membership_url',
+			__( 'Header button "Become a member"', 'sunflower' ),
+			$this->render_header_button_url_field( ... ),
+			'sunflower-setting-admin',
+			'sunflower_layout',
+			array(
+				'field'     => 'sunflower_membership_url',
+				'label_for' => 'sunflower_membership_url',
+			)
+		);
+
+		add_settings_field(
 			'sunflower_categories_archive',
 			__( 'Show list of categories on category archive', 'sunflower' ),
 			$this->sunflower_categories_archive( ... ),
@@ -219,6 +243,13 @@ class SunflowerSettingsPage {
 			$new_input['excerpt_length'] = absint( $input['excerpt_length'] ) ?? '';
 		}
 
+		// Text field sanitizing would strip percent-encoded characters from URLs.
+		foreach ( array( 'sunflower_donate_url', 'sunflower_membership_url' ) as $key ) {
+			if ( isset( $input[ $key ] ) ) {
+				$new_input[ $key ] = esc_url_raw( trim( $input[ $key ] ) );
+			}
+		}
+
 		return $new_input;
 	}
 
@@ -265,6 +296,23 @@ class SunflowerSettingsPage {
 		printf(
 			'<input type="email" id="sunflower_contact_form_to" name="sunflower_options[sunflower_contact_form_to]" value="%s" />',
 			isset( $this->options['sunflower_contact_form_to'] ) ? esc_attr( $this->options['sunflower_contact_form_to'] ) : ''
+		);
+	}
+
+	/**
+	 * Render the URL field of a header button.
+	 *
+	 * @param array $args The field arguments.
+	 */
+	public function render_header_button_url_field( $args ): void {
+		$field = $args['field'];
+
+		printf(
+			'<input type="url" class="regular-text" id="%1$s" name="sunflower_options[%1$s]" value="%2$s" placeholder="https://" aria-describedby="%1$s-description" />
+			<p class="description" id="%1$s-description">%3$s</p>',
+			esc_attr( $field ),
+			esc_attr( $this->options[ $field ] ?? '' ),
+			esc_html__( 'Address the button links to. Leave empty to hide the button. Only shown in the "Standard" header layout.', 'sunflower' )
 		);
 	}
 
